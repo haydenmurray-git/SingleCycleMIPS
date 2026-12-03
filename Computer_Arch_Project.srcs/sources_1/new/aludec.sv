@@ -2,13 +2,15 @@
 // alucontrol: 000 AND, 001 OR, 010 ADD, 110 SUB, 111 SLT
 module aludec(
     input  logic [5:0] funct,
-    input  logic [1:0] aluop,
+    input  logic [2:0] aluop,
     output logic [2:0] alucontrol
 );
     always_comb begin
         case (aluop)
-            2'b00:   alucontrol = 3'b010; // add (lw/sw/addi)
-            2'b01:   alucontrol = 3'b110; // sub (beq)
+            3'b000:  alucontrol = 3'b010; // add (lw/sw/addi)
+            3'b001:  alucontrol = 3'b110; // sub (beq/bne/subi)
+            3'b011:  alucontrol = 3'b000; // and (andi)
+            3'b100:  alucontrol = 3'b001; // or  (ori)
             default: begin                // R-type: decode funct
                 case (funct)
                     6'b100000: alucontrol = 3'b010; // add
