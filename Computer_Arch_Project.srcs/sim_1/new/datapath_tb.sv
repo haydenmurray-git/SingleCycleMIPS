@@ -21,16 +21,21 @@
 
 
 
+
+// Testbench for datapath
+// control signals are set by hand (no controller) for each instruction
+// clk rising edges at 0, 10, 20, ... inputs change at 5, 15, 25, ...
+
 module datapath_tb();
 
   logic        clk, reset;
-  logic        memtoreg, pcsrc, alusrc, regdst, regwrite, jump;
+  logic        memtoreg, pcsrc, alusrc, regdst, regwrite, jump, zeroext;
   logic [2:0]  alucontrol;
   logic        zero;
   logic [31:0] pc, instr, aluout, writedata, readdata;
 
   datapath dut(clk, reset, memtoreg, pcsrc, alusrc, regdst, regwrite, jump,
-               alucontrol, zero, pc, instr, aluout, writedata, readdata);
+               zeroext, alucontrol, zero, pc, instr, aluout, writedata, readdata);
 
   // clock
   always
@@ -42,7 +47,7 @@ module datapath_tb();
   begin
     reset = 1; instr = 0; readdata = 0;
     memtoreg = 0; pcsrc = 0; alusrc = 0; regdst = 0;
-    regwrite = 0; jump = 0; alucontrol = 3'b010;
+    regwrite = 0; jump = 0; zeroext = 0; alucontrol = 3'b010;
     #5;
     reset = 0;
 
