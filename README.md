@@ -30,7 +30,8 @@ The design is split into a control path and a datapath, wrapped by the `mips` mo
 | `adder`, `sl2`, `mux2`, `flopr` | `blocks.sv` | Adder, shift-left-2, 2-to-1 mux, resettable register (used for the PC) |
 | `instruc_mem` | `instruc_mem.sv` | 64-word instruction ROM loaded from `memfile.mem` |
 | `dmem` | `dmem.sv` | 64 x 32-bit data memory, clocked write, combinational read |
-| `top` | `top.sv` | Connects the core to the instruction and data memories |
+| `top` | `top.sv` | Connects the core to the instruction and data memories (simulation top) |
+| `nexys_top`, `debounce`, `sevenseg_driver` | `nexys_top.sv` | Nexys A7 board wrapper: clock divider, single-step button, seven-segment display, LEDs |
 
 ## Repository layout
 
@@ -59,9 +60,7 @@ The sample program exercises arithmetic, logic, comparison, a taken branch, a no
 
 ## Running on the Nexys A7-100T
 
-<!-- Before publishing: confirm the board wrapper described here is committed. The current top.sv holds only the simulation top module. -->
-
-The 100 MHz board clock is too fast to watch, so the board wrapper generates a slower CPU clock and shows the processor state on the seven-segment display.
+The 100 MHz board clock is too fast to watch, so the board wrapper (`nexys_top.sv`) generates a slower CPU clock and shows the processor state on the seven-segment display.
 
 | Control | Function |
 | --- | --- |
@@ -72,7 +71,9 @@ The 100 MHz board clock is too fast to watch, so the board wrapper generates a s
 | `LED[0]` / `LED[1]` / `LED[2]` | Memory write / CPU clock / reset active |
 | `LED[15:8]` | Instruction word index (`pc[9:2]`) |
 
-To build: add the sources and constraints to a Vivado project targeting the Nexys A7-100T (XC7A100T), then run synthesis, implementation, and bitstream generation, and program the board.
+The wrapper was demonstrated on the board during the course. It was restored to the repository after the team's final simulation-only `top` replaced it, and its self-checking testbench (`nexys_top_tb.sv`) passes against the current core in simulation. It has not been re-run on hardware since the restore.
+
+To build: add the sources and constraints to a Vivado project targeting the Nexys A7-100T (XC7A100T), set `nexys_top` as the top module, then run synthesis, implementation, and bitstream generation, and program the board.
 
 ## Who built what
 
